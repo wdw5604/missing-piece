@@ -682,6 +682,14 @@ ul, ol {
   gap: 24px;
 }
 
+.video-grid:not(:has(.video-card)) {
+  display: none;
+}
+
+.video-featured:has(+ .video-grid:not(:has(.video-card))) {
+  margin-bottom: 0;
+}
+
 .video-card {
   transition: transform var(--transition);
 }
