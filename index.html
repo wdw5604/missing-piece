@@ -279,8 +279,8 @@
   <!-- ==========================================================
        PODCASTS SECTION
        To add a new episode: copy one <div class="podcast-episode">
-       block and update the title, description, date, and episode #.
-       To embed from Spotify/Apple: replace the iframe src URL.
+       block and set data-youtube-id="YOUR_VIDEO_ID" (for audio-only
+       YouTube streaming) or use an <audio controls> tag for an MP3/M4A.
        ========================================================== -->
   <section class="podcasts" id="podcasts">
     <div class="container">
@@ -314,81 +314,34 @@
       <!-- Episode List -->
       <div class="podcast-episodes">
 
-        <!-- ── EPISODE 1 (Latest) ── -->
-        <div class="podcast-episode reveal">
-          <div class="podcast-episode-number">EP 12</div>
+        <!-- ── EPISODE 1 ── -->
+        <div class="podcast-episode reveal" data-youtube-id="-R1bCvt9OT8">
+          <div class="podcast-episode-number">EP 1</div>
           <div class="podcast-episode-content">
             <div class="podcast-episode-meta">
               <span class="blog-card-tag">Latest Episode</span>
-              <span class="blog-card-date">October 20, 2026</span>
-              <span class="podcast-duration">🎧 58 min</span>
+              <span class="blog-card-date">November 2026</span>
+              <span class="podcast-duration" data-duration-label>🎧 Audio Edition</span>
             </div>
-            <h4>Playoff Chaos, MVP Races & the Trades Nobody Saw Coming</h4>
-            <p>We dive into a wild week across the NFL, NBA, and MLB. Plus: which teams are buying, which are selling, and the under-the-radar moves shaping the season.</p>
+            <h4>Missing Piece Episode 1</h4>
+            <p>Listen to the audio edition of our premiere episode — authentic takes, in-depth sports discussion, and the missing perspective every fan has been searching for.</p>
             <div class="podcast-player">
-              <!--
-                EMBED YOUR PODCAST PLAYER HERE
-                Spotify: https://open.spotify.com/embed/episode/EPISODE_ID
-                Apple: Use Apple Podcasts embed code
-                Or use a simple audio tag:
-                <audio controls src="path/to/your-episode.mp3"></audio>
-              -->
-              <div class="podcast-player-placeholder">
-                <button class="podcast-play-btn" onclick="alert('Connect your podcast RSS or embed a Spotify/Apple player here!')">
-                  <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
-                </button>
-                <div class="podcast-player-bar">
-                  <div class="podcast-player-progress"></div>
-                </div>
-                <span class="podcast-player-time">58:24</span>
+              <div class="podcast-yt-host" aria-hidden="true">
+                <div id="yt-audio-ep1"></div>
               </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- ── EPISODE 2 ── -->
-        <div class="podcast-episode reveal">
-          <div class="podcast-episode-number">EP 11</div>
-          <div class="podcast-episode-content">
-            <div class="podcast-episode-meta">
-              <span class="blog-card-date">October 13, 2026</span>
-              <span class="podcast-duration">🎧 45 min</span>
-            </div>
-            <h4>Is This the Most Wide-Open Season in NFL History?</h4>
-            <p>No clear Super Bowl favorite. Upsets every week. We make the case that parity has never been higher — and why that's great for fans.</p>
-            <div class="podcast-player">
               <div class="podcast-player-placeholder">
-                <button class="podcast-play-btn" onclick="alert('Connect your podcast RSS or embed a Spotify/Apple player here!')">
-                  <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+                <button class="podcast-play-btn" type="button" aria-label="Play Missing Piece Episode 1 audio" data-yt-toggle>
+                  <svg class="icon-play" viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg>
+                  <svg class="icon-pause" viewBox="0 0 24 24" width="22" height="22" fill="currentColor" style="display:none;"><rect x="6" y="4" width="4" height="16"></rect><rect x="14" y="4" width="4" height="16"></rect></svg>
                 </button>
-                <div class="podcast-player-bar">
-                  <div class="podcast-player-progress"></div>
+                <div class="podcast-player-bar" role="slider" aria-label="Seek audio" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" tabindex="0" data-yt-seek>
+                  <div class="podcast-player-progress" data-yt-progress></div>
                 </div>
-                <span class="podcast-player-time">45:12</span>
+                <span class="podcast-player-time" data-yt-time>0:00 / --:--</span>
               </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- ── EPISODE 3 ── -->
-        <div class="podcast-episode reveal">
-          <div class="podcast-episode-number">EP 10</div>
-          <div class="podcast-episode-content">
-            <div class="podcast-episode-meta">
-              <span class="blog-card-date">October 6, 2026</span>
-              <span class="podcast-duration">🎧 52 min</span>
-            </div>
-            <h4>World Series Hype, College Football Rankings & NBA Season Preview</h4>
-            <p>It's the best time of year in sports — everything is happening at once. We cover all of it with hot takes, deep analysis, and a few bold predictions.</p>
-            <div class="podcast-player">
-              <div class="podcast-player-placeholder">
-                <button class="podcast-play-btn" onclick="alert('Connect your podcast RSS or embed a Spotify/Apple player here!')">
-                  <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
-                </button>
-                <div class="podcast-player-bar">
-                  <div class="podcast-player-progress"></div>
-                </div>
-                <span class="podcast-player-time">52:08</span>
+              <div class="podcast-player-links">
+                <span class="podcast-player-status" data-yt-status>Click play to stream audio</span>
+                <a href="https://youtu.be/-R1bCvt9OT8" target="_blank" rel="noopener noreferrer" class="podcast-yt-fallback">Open on YouTube →</a>
               </div>
             </div>
           </div>
@@ -396,23 +349,40 @@
 
         <!--
           ════════════════════════════════════════════
-          HOW TO ADD A NEW PODCAST EPISODE:
+          HOW TO ADD A NEW PODCAST EPISODE (YOUTUBE AUDIO-ONLY):
           Copy the block below, paste it above the other episodes
-          (newest first), and fill in your content.
+          (newest first), give the inner div a unique id (e.g. yt-audio-ep2),
+          and set data-youtube-id to your YouTube video ID.
           ════════════════════════════════════════════
 
-          <div class="podcast-episode reveal">
+          <div class="podcast-episode reveal" data-youtube-id="YOUR_YOUTUBE_VIDEO_ID">
             <div class="podcast-episode-number">EP ##</div>
             <div class="podcast-episode-content">
               <div class="podcast-episode-meta">
                 <span class="blog-card-tag">Latest Episode</span>
                 <span class="blog-card-date">Month Day, Year</span>
-                <span class="podcast-duration">🎧 ## min</span>
+                <span class="podcast-duration" data-duration-label>🎧 Audio Edition</span>
               </div>
               <h4>Your Episode Title</h4>
               <p>Episode description goes here.</p>
               <div class="podcast-player">
-                <audio controls src="path/to/episode.mp3"></audio>
+                <div class="podcast-yt-host" aria-hidden="true">
+                  <div id="yt-audio-ep2"></div>
+                </div>
+                <div class="podcast-player-placeholder">
+                  <button class="podcast-play-btn" type="button" aria-label="Play audio" data-yt-toggle>
+                    <svg class="icon-play" viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg>
+                    <svg class="icon-pause" viewBox="0 0 24 24" width="22" height="22" fill="currentColor" style="display:none;"><rect x="6" y="4" width="4" height="16"></rect><rect x="14" y="4" width="4" height="16"></rect></svg>
+                  </button>
+                  <div class="podcast-player-bar" role="slider" aria-label="Seek audio" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" tabindex="0" data-yt-seek>
+                    <div class="podcast-player-progress" data-yt-progress></div>
+                  </div>
+                  <span class="podcast-player-time" data-yt-time>0:00 / --:--</span>
+                </div>
+                <div class="podcast-player-links">
+                  <span class="podcast-player-status" data-yt-status>Click play to stream audio</span>
+                  <a href="https://youtu.be/YOUR_YOUTUBE_VIDEO_ID" target="_blank" rel="noopener noreferrer" class="podcast-yt-fallback">Open on YouTube →</a>
+                </div>
               </div>
             </div>
           </div>
