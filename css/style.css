@@ -1,5 +1,5 @@
 /* ============================================
-   Missing Piece — The Sports Media Hub
+   Missing Piece — All Sports, All Fans.
    Core Stylesheet
    ============================================ */
 
@@ -307,12 +307,12 @@ ul, ol {
 }
 
 .hero-motto {
-  font-size: 0.9rem;
-  letter-spacing: 3px;
+  font-size: 1rem;
+  letter-spacing: 4px;
   text-transform: uppercase;
-  color: rgba(245, 240, 232, 0.7);
+  color: var(--gold-light);
   margin-bottom: 2rem;
-  animation: fadeUp 0.8s ease-out 0.5s both;
+  animation: fadeUp 0.8s ease-out 0.4s both;
   text-shadow: 0 1px 8px rgba(0,0,0,0.3);
 }
 
